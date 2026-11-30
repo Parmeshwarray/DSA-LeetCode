@@ -1,36 +1,34 @@
 class Solution {
 public:
+    bool searchAnswer(vector<vector<int>>& matrix, int target, int row){
+        int st = 0, end = matrix[0].size()-1;
 
-    bool searchRow(vector<vector<int>> & matrix, int target,int row){
-        int n = matrix[0].size();
-
-        int st = 0, end = n-1;
         while(st <= end){
             int midC = st+(end-st)/2;
+
             if(target == matrix[row][midC]){
                 return true;
-            } else if(target > matrix[row][midC]){
-                st = midC +1;
+            } else if(target < matrix[row][midC]){
+                end = midC-1;
             } else {
-                end = midC -1;
+                st = midC+1;
             }
         }
         return false;
     }
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int m = matrix.size();
-        int n = matrix[0].size();
-
+        int m = matrix.size(), n = matrix[0].size();
         int st = 0, end = m-1;
-        while(st <= end){
-            int midR = st+(end-st)/2;
 
-            if(matrix[midR][0] <= target && target <= matrix[midR][n-1]){
-                return searchRow(matrix,target,midR);
-            } else if(target < matrix[midR][0]){
-                end = midR-1;
+        while(st <= end){
+            int mid = st+(end-st)/2;
+
+            if(target >= matrix[mid][0] && target <= matrix[mid][n-1]){
+                return searchAnswer(matrix,target,mid);
+            } else if(target < matrix[mid][0]){
+                end = mid-1;
             } else {
-                st = midR+1;
+                st = mid+1;
             }
         }
         return false;
