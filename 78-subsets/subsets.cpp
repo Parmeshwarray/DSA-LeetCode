@@ -1,22 +1,21 @@
 class Solution {
 public:
-    void getcombin(vector<int>& nums,int i, vector<int>& combin, vector<vector<int>>& ans){
-        if(i == nums.size()){
+    void findsubsets(vector<int>& nums,vector<vector<int>>& ans,vector<int>& combin, int i, int n){
+        if(i == n){
             ans.push_back(combin);
             return;
         }
 
         combin.push_back(nums[i]);
-        getcombin(nums,i+1,combin,ans);
-        
+        findsubsets(nums,ans,combin,i+1,n);
         combin.pop_back();
-        getcombin(nums,i+1,combin,ans);
+        findsubsets(nums,ans,combin,i+1,n);
+        
     }
     vector<vector<int>> subsets(vector<int>& nums) {
-        vector<int> combin;
         vector<vector<int>> ans;
-
-        getcombin(nums,0,combin,ans);
+        vector<int> combin;
+        findsubsets(nums,ans,combin,0,nums.size());
         return ans;
     }
 };
