@@ -25,7 +25,6 @@ public:
             fast = fast->next->next; 
         }
         prev->next = prev->next->next;
-        slow->next = NULL;
         delete slow;
         return head;
     }
