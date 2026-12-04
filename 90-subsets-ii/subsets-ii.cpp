@@ -1,29 +1,25 @@
 class Solution {
 public:
-    void subset(vector<int>& nums, vector<vector<int>>& ans,int i, vector<int>& res){
+    void getsubsets(vector<int>& nums, vector<vector<int>>& ans, vector<int>& combin, int i){
         if(i == nums.size()){
-            ans.push_back(res);
+            ans.push_back(combin);
             return;
         }
 
-        res.push_back(nums[i]);
-        subset(nums,ans,i+1,res);
-        //backtrack
-        res.pop_back();
-        int idx = i+1;
-
-        while(idx < nums.size() && nums[idx]==nums[idx-1]){
-            idx++;
+        combin.push_back(nums[i]);
+        getsubsets(nums,ans,combin,i+1);
+        combin.pop_back();
+        i++;
+        while(i < nums.size() && nums[i] == nums[i-1]){
+            i++;
         }
-
-        subset(nums,ans,idx,res);
+        getsubsets(nums,ans,combin,i);
     }
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
+        sort(nums.begin(),nums.end());
         vector<vector<int>> ans;
-        vector<int> res;
-
-        subset(nums,ans,0,res);
+        vector<int> combin;
+        getsubsets(nums,ans,combin,0);
         return ans;
     }
 };
