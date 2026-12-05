@@ -19,12 +19,13 @@ public:
             return NULL;
         }
 
-        while(fast != NULL && fast->next != NULL){
+        while(fast != NULL &&  fast->next != NULL){
             prev = slow;
             slow = slow->next;
-            fast = fast->next->next; 
+            fast = fast->next->next;
         }
         prev->next = prev->next->next;
+        slow->next = NULL;
         delete slow;
         return head;
     }
