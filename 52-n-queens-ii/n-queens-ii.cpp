@@ -1,59 +1,47 @@
 class Solution {
 public:
-bool issafe(vector<string> &board, int row, int col, int n) {
-
-        // horizontal
-        for (int j = 0; j < n; j++) {
-            if (board[row][j] == 'Q') {
+    bool IsValid(int n, vector<string>& board, int row, int col){
+        //horizontal
+        for(int i=row-1; i>=0; i--){
+            if(board[i][col] == 'Q'){
                 return false;
             }
         }
 
-        // vertical
-        for (int i = 0; i < n; i++) {
-            if (board[i][col] == 'Q') {
+        //left upper
+        for(int i = row-1, j = col-1; i>=0 && j>=0; i--,j--){
+            if(board[i][j] == 'Q'){
                 return false;
             }
         }
 
-        // upper-left diagonal
-        for (int i = row, j = col; i >= 0 && j >= 0; i--, j--) {
-            if (board[i][j] == 'Q') {
+        //right upper
+        for(int i=row-1, j=col+1; i>=0 && j<n; i--,j++){
+            if(board[i][j] == 'Q'){
                 return false;
             }
         }
-        
-        //left-upper diagonal
-        for (int i = row, j = col; i >= 0 && j < n; i--, j++) {
-            if (board[i][j] == 'Q') {
-                return false;
-            }
-        }
-
         return true;
     }
 
-    void nQueens(vector<string> &board, int row, int n, int &ans) {
-
-        if (row == n) {
-            ans ++;
+    void NQueens(int n, vector<string>& board, int row, int& count){
+        if(row == n){
+            count ++;
             return;
         }
 
-        for (int j = 0; j < n; j++) {
-
-            if (issafe(board, row, j, n)) {
+        for(int j=0; j<n; j++){
+            if(IsValid(n,board,row,j)){
                 board[row][j] = 'Q';
-                nQueens(board, row + 1, n, ans);
+                NQueens(n,board,row+1,count);
                 board[row][j] = '.';
             }
         }
     }
-
     int totalNQueens(int n) {
-        vector<string> board(n, string(n, '.'));
-        int ans = 0;
-        nQueens(board,0,n,ans);
-        return ans;
+    vector<string> board(n, string(n, '.'));
+    int count = 0;
+    NQueens(n,board,0,count);
+    return count;
     }
 };
