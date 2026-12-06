@@ -6,22 +6,23 @@ public:
         vector<vector<int>> ans;
 
         for(int i=0; i<n; i++){
-            if(i > 0 && nums[i] == nums[i-1]) continue;
+            if(i>0 && nums[i] == nums[i-1]) continue;
+
             for(int j=i+1; j<n;){
-                
-                int p=j+1, q=n-1;
+
+                int p = j+1, q = n-1;
+
                 while(p < q){
-                    long long sum = (long long)nums[i] + (long long)nums[j] + (long long)nums[p] +(long long) nums[q];
+                    long long sum = (long long)nums[i] + (long long) nums[j] + (long long) nums[p] + (long long) nums[q];
 
                     if(sum == target){
                         ans.push_back({nums[i],nums[j],nums[p],nums[q]});
                         p++; q--;
-
                         while(p < q && nums[p] == nums[p-1]) p++;
-                    } else if(sum < target){
-                        p++;
-                    } else {
+                    } else if (sum > target){
                         q--;
+                    } else {
+                        p++;
                     }
                 }
                 j++;
