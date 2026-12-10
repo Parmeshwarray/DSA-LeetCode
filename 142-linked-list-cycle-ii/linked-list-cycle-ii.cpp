@@ -16,7 +16,8 @@ public:
         while(fast != NULL && fast->next != NULL){
             slow = slow->next;
             fast = fast->next->next;
-            if(slow == fast){
+
+            if(slow == fast ){
                 iscycle = true;
                 break;
             }
@@ -31,7 +32,6 @@ public:
             slow = slow->next;
             fast = fast->next;
         }
-        
         return slow;
     }
 };
