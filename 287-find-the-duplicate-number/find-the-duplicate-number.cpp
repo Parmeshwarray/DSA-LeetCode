@@ -1,15 +1,20 @@
 class Solution {
 public:
-    int findDuplicate(vector<int>& nums) {
-        unordered_set<int> s;
+    int findDuplicate(vector<int>& arr) {
+        int slow=arr[0], fast=arr[0];
 
-        for(int i=0; i<nums.size(); i++){
-            if(s.find(nums[i]) != s.end()){
-                return nums[i];
-            } else {
-                s.insert(nums[i]);
-            }
+        do{
+            slow = arr[slow]; //+1
+            fast = arr[arr[fast]]; //+2
+        } while(slow != fast);
+
+        slow = arr[0];
+
+        while(slow != fast){
+            slow = arr[slow]; //+1
+            fast = arr[fast]; //+1
         }
-        return {};
+
+        return slow;
     }
 };
