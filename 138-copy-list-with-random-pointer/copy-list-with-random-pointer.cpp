@@ -20,27 +20,27 @@ public:
         if(head == NULL){
             return NULL;
         }
-
+        
         unordered_map<Node*,Node*> m;
-        Node* newhead = new Node(head->val);
-        Node* oldtemp = head->next;
-        Node* newtemp = newhead;
-        m[head] = newhead;
+        Node* newHead = new Node(head->val);
+        Node* OldTemp = head->next;
+        m[head] = newHead;
+        Node* NewTemp = newHead;
 
-        while(oldtemp != NULL){
-            Node* copyNode = new Node(oldtemp->val);
-            m[oldtemp] = copyNode;
-            newtemp->next = copyNode;
-            oldtemp = oldtemp->next;
-            newtemp = newtemp->next;
+        while(OldTemp != NULL){
+            Node* copyNode = new Node(OldTemp->val);
+            m[OldTemp] = copyNode;
+            NewTemp->next = copyNode;
+            NewTemp = NewTemp->next;
+            OldTemp = OldTemp->next;
         }
 
-        oldtemp = head; newtemp = newhead;
-        while(oldtemp != NULL){
-            newtemp->random = m[oldtemp->random];
-            newtemp = newtemp->next;
-            oldtemp = oldtemp->next;
+        OldTemp = head; NewTemp = newHead;
+        while(OldTemp != NULL){
+            NewTemp->random = m[OldTemp->random];
+            OldTemp = OldTemp->next;
+            NewTemp = NewTemp->next;
         }
-        return newhead;
+        return newHead;
     }
 };
