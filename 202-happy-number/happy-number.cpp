@@ -5,21 +5,18 @@ public:
 
         while(n != 1){
             if(m.find(n) != m.end()){
-            return false;
+                return false;
             }
             m[n] = 1;
 
             int sum = 0;
-
             while(n != 0){
-            int dig = n % 10;
-            sum += dig*dig;
-            n = n/10;
+                int dig = n%10;
+                sum += dig*dig;
+                n = n/10;
             }
-
             n = sum;
         }
-
         return true;
     }
 };
