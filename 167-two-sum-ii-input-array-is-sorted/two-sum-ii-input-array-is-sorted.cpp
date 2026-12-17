@@ -8,15 +8,13 @@ public:
             int sum = nums[st] + nums[end];
 
             if(target == sum){
-                ans.push_back(st+1);
-                ans.push_back(end+1);
-                return ans;
+                return {st+1,end+1};
             } else if (target > sum){
                 st++;
             } else {
                 end--;
             }
         }
-        return ans;
+        return {};
     }
 };
