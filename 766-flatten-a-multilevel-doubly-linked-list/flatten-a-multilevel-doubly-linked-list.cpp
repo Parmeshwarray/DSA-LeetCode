@@ -15,13 +15,12 @@ public:
         if(head == NULL){
             return head;
         }
-
         Node* curr = head;
+
         while(curr != NULL){
             if(curr->child != NULL){
                 Node* next = curr->next;
                 curr->next = flatten(curr->child);
-
                 curr->next->prev = curr;
                 curr->child = NULL;
 
