@@ -1,6 +1,6 @@
 class Solution {
 public:
-    bool isValid(string s) { //t.c = O(n)  s.c = O(n)
+    bool isValid(string s) {
         stack<char> st;
 
         for(int i=0; i<s.length(); i++){
@@ -11,13 +11,17 @@ public:
                     return false;
                 }
 
-                if((st.top() == '(' && s[i] == ')') || (st.top() == '{' && s[i] == '}') || (st.top() == '[' && s[i] == ']')){
+                if((s[i] == ')' && st.top() == '(') || 
+                (s[i] == '}' && st.top() == '{') || 
+                  (s[i] == ']' && st.top() == '[')){
                     st.pop();
                 } else {
                     return false;
-                }
             }
+            }
+
         }
-        return st.size() == 0 ;
+
+        return st.size() == 0;
     }
 };
