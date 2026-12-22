@@ -19,6 +19,6 @@ public:
                 ans += ' ' + word;
             }
         }
-        return ans.substr(1); //bcz at first there is space that's why need to remove space at first
+        return ans.empty() ? "" : ans.substr(1); //bcz at first there is space that's why need to remove space at first
     }
 };
