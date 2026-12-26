@@ -11,9 +11,12 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-        if(head == NULL || head->next == NULL) return;
-        stack<ListNode*> s;
+        if(head == NULL || head->next == NULL){
+            return;
+        }
+
         ListNode* temp = head;
+        stack<ListNode*> s;
 
         while(temp != NULL){
             s.push(temp);
@@ -29,7 +32,7 @@ public:
             curr->next = next;
             curr = next->next;
         }
-        if(curr != s.top()) curr = curr->next; 
+        if(curr != s.top()) curr = curr->next;
         curr->next = NULL;
         return;
     }
