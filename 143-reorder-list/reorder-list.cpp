@@ -15,25 +15,42 @@ public:
             return;
         }
 
-        ListNode* temp = head;
-        stack<ListNode*> s;
+        //find the middle node
+        ListNode* slow = head;
+        ListNode* fast = head;
 
-        while(temp != NULL){
-            s.push(temp);
-            temp = temp->next;
+        while(fast != NULL && fast->next != NULL){
+            slow = slow->next;
+            fast = fast->next->next;
         }
 
-        ListNode* curr = head;
-        ListNode* next = NULL;
-        while(curr != s.top() && curr->next != s.top()){
-            next = s.top();
-            s.pop();
-            next->next = curr->next;
-            curr->next = next;
-            curr = next->next;
+        //Reverse second half
+        ListNode* curr = slow->next;
+        slow->next = NULL;
+        ListNode* prev = NULL;
+
+        while(curr != NULL){
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
         }
-        if(curr != s.top()) curr = curr->next;
-        curr->next = NULL;
+
+        //merge two halves
+        ListNode* first = head;
+        ListNode* second = prev;
+
+        while(second != NULL){
+            ListNode* temp1 = first->next;
+            ListNode* temp2 = second->next;
+
+            first->next = second;
+            second->next = temp1;
+
+            first = temp1;
+            second = temp2;
+        }
+
         return;
     }
 };
