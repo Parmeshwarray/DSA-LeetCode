@@ -8,11 +8,11 @@ public:
     
     void push(int value) {
         if(s.empty()){
+            minVal = value;
             s.push(value);
-            minVal = value;
         } else if(value < minVal){
-            s.push((long long)2*value-minVal);
-            minVal = value;
+            s.push((long long) 2*value-minVal);
+            minVal = value; 
         } else {
             s.push(value);
         }
@@ -20,7 +20,7 @@ public:
     
     void pop() {
         if(s.top() < minVal){
-            minVal = 2*minVal-s.top();
+            minVal = (long long) 2*minVal-s.top();
         }
         s.pop();
     }
