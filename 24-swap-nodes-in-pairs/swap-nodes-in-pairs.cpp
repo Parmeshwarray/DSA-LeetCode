@@ -15,29 +15,28 @@ public:
             return head;
         }
 
-        ListNode* first = head;
-        ListNode* sec = head->next;
+        ListNode* curr = head;
+        ListNode* next = curr->next;
         ListNode* prev = NULL;
 
-        while(first != NULL && sec != NULL){
-            ListNode* third = sec->next;
-
-            sec->next = first;
-            first->next = third;
-
+        while(curr != NULL && next != NULL){
+            ListNode* temp = next->next;
+            next->next = curr;
+            curr->next = temp;
+            
             if(prev != NULL){
-                prev->next = sec;
+                prev->next = next;
             } else {
-                head = sec;
+                head = next;
             }
 
-            prev = first;
-            first = third;
+            prev = curr;
+            curr = temp;
 
-            if(third != NULL){
-                sec = third->next;
+            if(temp != NULL){
+                next = temp->next;
             } else {
-                sec = NULL;
+                next = NULL;
             }
         }
         return head;
