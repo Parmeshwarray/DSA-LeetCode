@@ -2,41 +2,39 @@ class Solution {
 public:
     int largestRectangleArea(vector<int>& heights) {
         int n = heights.size();
-        int ans = 0;
-        vector<int> right(n,0);
-        vector<int> left(n,0);
+        vector<int> leftmax(n,0);
+        vector<int> rightmax(n,0);
         stack<int> s;
 
-        //right smaller nearest
-        for(int i=n-1; i >= 0; i--){
-            while(s.size() > 0 && heights[s.top()] >= heights[i]){
+        for(int i=0; i<n; i++){
+            while(!s.empty() && heights[s.top()] >= heights[i]){
                 s.pop();
             }
 
-            right[i] = s.empty() ? n : s.top();
+            leftmax[i] = s.empty() ? -1 : s.top();
             s.push(i);
         }
 
-        //empty stack
         while(!s.empty()){
             s.pop();
         }
 
-        //left smaller nearest
-        for(int i=0; i < n; i++){
-            while(s.size() > 0 && heights[s.top()] >= heights[i]){
+        for(int j=n-1; j >= 0; j--){
+            while(!s.empty() && heights[s.top()] >= heights[j]){
                 s.pop();
             }
 
-            left[i] = s.empty() ? -1 : s.top();
-            s.push(i);
+            rightmax[j] = s.empty() ? n : s.top();
+            s.push(j);
         }
 
+        int ans = 0;
+
         for(int i=0; i<n; i++){
-            int width = right[i] - left[i] -1;
-            int currArea = heights[i] * width;
-            ans = max(ans,currArea);
+            int width = rightmax[i] - leftmax[i] -1;
+            int area = heights[i] * width;
+            ans = max(area,ans); 
         }
-        return ans;
+        return ans;   
     }
 };
